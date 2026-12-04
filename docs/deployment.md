@@ -19,13 +19,13 @@ Telegram에서 로컬 서버로 실제 웹훅을 받으려면 외부에서 접�
 
 ## 처리할 채팅 지정
 
-개인용이나 지정 채팅 전용으로 운영할 때는 `ALLOWED_CHAT_IDS`에 채팅 ID를 쉼표로 구분해 지정합니다. 예를 들어 `123456789,-1001234567890`처럼 입력하고 그룹·채널 ID의 음수 부호를 유지합니다. 로컬에서는 `.dev.vars`에 입력합니다. 운영에서는 [wrangler.jsonc](../wrangler.jsonc)의 `vars`에 문자열로 설정하거나 `npx wrangler secret put ALLOWED_CHAT_IDS`를 실행해 입력합니다.
+개인용이나 지정 채팅 전용으로 운영할 때는 `ALLOWED_CHAT_IDS`에 채팅 ID를 쉼표로 구분해 지정합니다. 예를 들어 `123456789,-1001234567890`처럼 입력하고 그룹·채널 ID의 음수 부호를 유지합니다. 로컬에서는 `.dev.vars`에 입력합니다. 운영에서는 비공개 채팅 ID가 저장소에 커밋되지 않도록 기본적으로 `npx wrangler secret put ALLOWED_CHAT_IDS`를 실행해 설정합니다. 저장소에 커밋해도 안전한 구성인 경우에만 [wrangler.jsonc](../wrangler.jsonc)의 `vars`에 문자열로 설정할 수 있습니다.
 
 변수를 정의하지 않으면 봇이 업데이트를 받는 모든 채팅을 허용합니다. 빈 문자열, 잘못된 ID 항목, 문자열이 아닌 값은 설정 오류입니다. 정상 목록에 없는 채팅과 설정 오류가 있는 업데이트는 모두 HTTP 200으로 응답하며 Durable Object 조회와 Telegram API 호출을 건너뜁니다. 설정 오류는 `Invalid ALLOWED_CHAT_IDS configuration` 로그로 확인할 수 있습니다. [웹훅 응답](operations.md#웹훅-응답)
 
 ## 검색어 설정
 
-[wrangler.jsonc](../wrangler.jsonc)의 `FULL_MODE_THRESHOLD` 기본값은 `"10"`입니다. 양의 정수를 문자열로 지정하면 그 길이 이하의 파일명에 초성·자모 검색어도 생성합니다. 설정이 비어 있거나 양의 정수로 해석되지 않으면 기본값을 사용합니다. 이미 진행 중인 업데이트는 처음 저장한 기준을 사용합니다. [검색어 생성](usage.md#검색어-생성)
+[wrangler.jsonc](../wrangler.jsonc)의 `FULL_MODE_THRESHOLD` 기본값은 `"10"`입니다. 양의 정수를 문자열로 지정하면 확장자와 구분자를 제외한 글자 수가 그 값 이하인 파일명에 초성·자모 검색어도 생성합니다. 값은 10진수 `parseInt` 방식으로 앞부분의 정수를 읽으므로 `"10abc"`처럼 숫자로 시작하는 문자열은 `10`으로 해석되며, 설정이 비어 있거나 앞부분에서 양의 정수를 읽을 수 없을 때만 기본값을 사용합니다. 이미 진행 중인 업데이트는 처음 저장한 기준을 사용합니다. [검색어 생성](usage.md#검색어-생성)
 
 ## Cloudflare 배포
 
