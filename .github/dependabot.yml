@@ -13,3 +13,8 @@ updates:
       interval: weekly
     commit-message:
       prefix: ci(deps)
+    groups:
+      codeql-action:
+        patterns:
+          - 'github/codeql-action'
+          - 'github/codeql-action/*'
