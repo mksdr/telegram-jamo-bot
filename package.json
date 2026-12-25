@@ -14,12 +14,12 @@
 		"test:ci": "vitest run"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-plugin": "^1.4.3",
+		"@cloudflare/vitest-plugin": "^1.13.2",
 		"@types/node": "^26.6.12",
 		"prettier": "3.10.3",
-		"typescript": "^7.0.2",
+		"typescript": "^7.1.2",
 		"vitest": "~5.1.2",
-		"wrangler": "^4.161.0"
+		"wrangler": "^4.176.0"
 	},
 	"license": "Apache-2.0"
 }
